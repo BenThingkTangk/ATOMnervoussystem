@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AntimatterAI: The Nervous System of AI</title>
+    <style>
+        :root {
+            --color-bg-primary: #0a0e1a;
+            --color-bg-secondary: #111827;
+            --color-text-primary: #f1f5f9;
+            --color-text-secondary: #cbd5e1;
+            --color-accent-blue: #38bdf8;
+            --color-accent-purple: #a78bfa;
+            --color-accent-pink: #ec4899;
+            --color-glow-blue: rgba(56, 189, 248, 0.5);
+            --color-glow-purple: rgba(167, 139, 250, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--color-bg-primary) 0%, #1a1f35 100%);
+            color: var(--color-text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .visualization-container {
+            position: relative;
+            min-height: 600px;
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .brain-section {
+            display: flex;
+            justify-content: space-around;
+            gap: 40px;
+            margin-bottom: 100px;
+            flex-wrap: wrap;
+        }
+
+        .brain-card {
+            background: rgba(17, 24, 39, 0.8);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 30px;
+            width: 280px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brain-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--color-glow-blue) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .brain-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .brain-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-accent-blue);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.2);
+        }
+
+        .brain-card.active {
+            border-color: var(--color-accent-purple);
+            box-shadow: 0 20px 40px var(--color-glow-purple);
+        }
+
+        .brain-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 20px var(--color-glow-blue));
+        }
+
+        .brain-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--color-accent-blue);
+        }
+
+        .brain-card p {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .spine-section {
+            position: relative;
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, transparent 0%, rgba(167, 139, 250, 0.1) 50%, transparent 100%);
+        }
+
+        .spine-visual {
+            max-width: 800px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .spine-card {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(167, 139, 250, 0.1));
+            border: 2px solid var(--color-accent-purple);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px auto;
+            max-width: 700px;
+            box-shadow: 0 20px 60px rgba(167, 139, 250, 0.3);
+        }
+
+        .spine-card h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--color-accent-purple);
+        }
+
+        .spine-card p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--color-text-secondary);
+        }
+
+        .connection-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: rgba(17, 24, 39, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-accent-purple);
+            box-shadow: 0 10px 30px rgba(167, 139, 250, 0.2);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--color-accent-blue);
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-card li {
+            padding: 8px 0;
+            color: var(--color-text-secondary);
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .feature-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent-purple);
+            font-weight: bold;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+            margin: 40px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-purple), var(--color-accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--color-text-secondary);
+            max-width: 900px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-purple));
+            color: var(--color-text-primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(167, 139, 250, 0.4);
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--color-accent-blue), var(--color-accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--color-text-secondary);
+            font-size: 0.95rem;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .brain-section {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .interactive-demo {
+            background: rgba(17, 24, 39, 0.6);
+            border: 2px solid var(--color-accent-blue);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 900px;
+            position: relative;
+        }
+
+        .demo-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--color-accent-blue);
+        }
+
+        .workflow-step {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid var(--color-accent-purple);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s ease;
+        }
+
+        .workflow-step.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .workflow-step h4 {
+            color: var(--color-accent-blue);
+            margin-bottom: 10px;
+        }
+
+        .workflow-step p {
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AntimatterAI: The Nervous System of AI</h1>
+            <p>Transforming Grok, Claude, and ChatGPT from brains into deployed digital workers</p>
+        </div>
+
+        <div class="visualization-container">
+            <canvas id="connectionCanvas"></canvas>
+            
+            <div style="width: 100%;">
+                <h2 style="text-align: center; margin-bottom: 40px; color: var(--color-accent-blue);">The Brains</h2>
+                <div class="brain-section" id="brainSection">
+                    <div class="brain-card" data-brain="grok">
+                        <div class="brain-icon">🧠</div>
+                        <h3>Grok (xAI)</h3>
+                        <p>Frontier model + API. Cutting-edge intelligence layer focused on reasoning and chat.</p>
+                    </div>
+
+                    <div class="brain-card" data-brain="chatgpt">
+                        <div class="brain-icon">🧠</div>
+                        <h3>ChatGPT (OpenAI)</h3>
+                        <p>GPT-4 class models. Market-leading language understanding and generation.</p>
+                    </div>
+
+                    <div class="brain-card" data-brain="claude">
+                        <div class="brain-icon">🧠</div>
+                        <h3>Claude (Anthropic)</h3>
+                        <p>Constitutional AI approach. Strong safety and reasoning capabilities.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 60px 0 40px;">
+                    <div style="font-size: 3rem; color: var(--color-accent-purple);">↓</div>
+                    <p style="color: var(--color-text-secondary); font-size: 1.1rem; margin-top: 10px;">
+                        <strong style="color: var(--color-accent-blue);">The Challenge:</strong> These brains need to be wired into workflows, security, governance, and enterprise systems
+                    </p>
+                </div>
+
+                <div class="spine-section">
+                    <div class="spine-card">
+                        <h2>⚡ AntimatterAI: The Nervous System + Spine</h2>
+                        <p style="font-size: 1.2rem; margin-bottom: 20px;">
+                            We wire those brains into phones, EHRs, CRMs, billing, and critical SaaS—with logging, policy, and deployment in your VPC, edge, or on-prem.
+                        </p>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-number">🔌</div>
+                                <div class="stat-label">Model Agnostic</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">🛡️</div>
+                                <div class="stat-label">Compliance Ready</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">🏥</div>
+                                <div class="stat-label">Regulated Environments</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-number">📊</div>
+                                <div class="stat-label">Full Observability</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin: 60px 0 40px;">
+                    <div style="font-size: 3rem; color: var(--color-accent-purple);">↓</div>
+                    <p style="color: var(--color-text-secondary); font-size: 1.1rem; margin-top: 10px;">
+                        <strong style="color: var(--color-accent-blue);">The Result:</strong> Deployed digital workers that run in production
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>🎙️ Voice Agents</h3>
+                        <ul>
+                            <li>Real-time conversations</li>
+                            <li>Phone system integration</li>
+                            <li>HIPAA-compliant recordings</li>
+                            <li>Multi-language support</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>⚙️ Workflow Agents</h3>
+                        <ul>
+                            <li>EHR automation</li>
+                            <li>CRM orchestration</li>
+                            <li>Billing integration</li>
+                            <li>Custom SaaS workflows</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>🔐 Enterprise Security</h3>
+                        <ul>
+                            <li>VPC / On-prem deployment</li>
+                            <li>Complete audit trails</li>
+                            <li>Data sovereignty</li>
+                            <li>Policy enforcement</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>🔬 Battle-Tested</h3>
+                        <ul>
+                            <li>HumanOS / Thingk Tangk</li>
+                            <li>RRG.bio (stem cells)</li>
+                            <li>TryClinixAI</li>
+                            <li>Healthcare + Biotech</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="interactive-demo">
+            <h3 class="demo-title">How It Works: Brain → Spine → Digital Worker</h3>
+            
+            <div class="workflow-step" id="step1">
+                <h4>Step 1: Select Your Brain(s)</h4>
+                <p>Choose Grok, GPT-4, Claude, or multiple models. AntimatterAI abstracts the model layer—you're never locked in.</p>
+            </div>
+
+            <div class="workflow-step" id="step2">
+                <h4>Step 2: Deploy to Your Infrastructure</h4>
+                <p>Atom runs in your VPC, hybrid cloud, edge (Akamai/Linode), or on-prem. Full data sovereignty and compliance from day one.</p>
+            </div>
+
+            <div class="workflow-step" id="step3">
+                <h4>Step 3: Connect to Critical Systems</h4>
+                <p>Wire AI agents directly into EHRs, CRMs, billing systems, phones, and custom SaaS. Deterministic workflows with full observability.</p>
+            </div>
+
+            <div class="workflow-step" id="step4">
+                <h4>Step 4: Launch Digital Workers</h4>
+                <p>Deploy voice agents and workflow agents that CIOs and CISOs can sign off on. Real AI employees that stay live in production.</p>
+            </div>
+
+            <button class="btn" onclick="resetDemo()" style="display: block; margin: 30px auto 0;">Replay Demo</button>
+        </div>
+
+        <div class="cta-section">
+            <h2>The Enterprise AI Stack of Tomorrow</h2>
+            <p>
+                While Grok, ChatGPT, and Claude compete on intelligence benchmarks, AntimatterAI is building the infrastructure that turns those brains into recurring revenue from deployed digital workers. We're the nervous system that connects frontier models to regulated environments—healthcare, biotech, security, and mission-critical B2B SaaS.
+            </p>
+            <p style="margin-top: 20px;">
+                <strong style="color: var(--color-accent-purple);">For investors:</strong> This is the orchestration layer that every frontier model company needs to go from "great benchmark" to "AI employees running in hospitals and enterprises."
+            </p>
+            <a href="https://antimatterai.com" class="btn" style="margin-top: 20px;">Learn More About AntimatterAI</a>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('connectionCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            const container = document.querySelector('.visualization-container');
+            canvas.width = container.offsetWidth;
+            canvas.height = container.offsetHeight;
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        const brainCards = document.querySelectorAll('.brain-card');
+        
+        brainCards.forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('active');
+                drawConnections();
+            });
+        });
+
+        function drawConnections() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const activeCards = document.querySelectorAll('.brain-card.active');
+            const spineCard = document.querySelector('.spine-card');
+            
+            if (!spineCard) return;
+            
+            const spineRect = spineCard.getBoundingClientRect();
+            const containerRect = canvas.getBoundingClientRect();
+            
+            activeCards.forEach(card => {
+                const cardRect = card.getBoundingClientRect();
+                
+                const startX = cardRect.left + cardRect.width / 2 - containerRect.left;
+                const startY = cardRect.bottom - containerRect.top;
+                const endX = spineRect.left + spineRect.width / 2 - containerRect.left;
+                const endY = spineRect.top - containerRect.top;
+                
+                const gradient = ctx.createLinearGradient(startX, startY, endX, endY);
+                gradient.addColorStop(0, 'rgba(56, 189, 248, 0.8)');
+                gradient.addColorStop(1, 'rgba(167, 139, 250, 0.8)');
+                
+                ctx.strokeStyle = gradient;
+                ctx.lineWidth = 3;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = 'rgba(56, 189, 248, 0.5)';
+                
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                
+                const controlY = (startY + endY) / 2;
+                ctx.bezierCurveTo(
+                    startX, controlY,
+                    endX, controlY,
+                    endX, endY
+                );
+                
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+            });
+        }
+
+        let demoStepIndex = 0;
+        const steps = ['step1', 'step2', 'step3', 'step4'];
+
+        function showNextStep() {
+            if (demoStepIndex < steps.length) {
+                const step = document.getElementById(steps[demoStepIndex]);
+                step.classList.add('visible');
+                demoStepIndex++;
+                setTimeout(showNextStep, 800);
+            }
+        }
+
+        function resetDemo() {
+            demoStepIndex = 0;
+            steps.forEach(stepId => {
+                document.getElementById(stepId).classList.remove('visible');
+            });
+            setTimeout(showNextStep, 300);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && demoStepIndex === 0) {
+                    showNextStep();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const demoSection = document.querySelector('.interactive-demo');
+        if (demoSection) {
+            observer.observe(demoSection);
+        }
+
+        window.addEventListener('scroll', drawConnections);
+        window.addEventListener('resize', drawConnections);
+    </script>
+</body>
+</html>
